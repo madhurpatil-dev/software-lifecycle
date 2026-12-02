@@ -7,12 +7,20 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <router-outlet></router-outlet>
     </div>
     <footer class="site-footer">
-      <p>
-        <span>© 2026</span>
-        <a href="https://www.linkedin.com/in/madhurpatilofficial/" target="_blank" rel="noopener noreferrer" aria-label="Madhur Dhondu Patil on LinkedIn">
-          Madhur Dhondu Patil
+      <div class="footer-inner">
+        <a
+          class="footer-brand"
+          href="https://www.linkedin.com/in/madhurpatilofficial/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Madhur Patil on LinkedIn"
+        >
+          <span class="brand-initials" aria-hidden="true">MP</span>
+          <span>Madhur Patil</span>
         </a>
-      </p>
+        <span class="footer-message">Designed &amp; built with care.</span>
+        <span class="footer-copyright">© 2026 Madhur Patil</span>
+      </div>
     </footer>
   `,
   styles: [`
@@ -34,33 +42,82 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
     .site-footer {
       flex-shrink: 0;
-      padding: 20px 24px;
-      border-top: 1px solid #dce3ee;
-      background: rgb(255 255 255 / 82%);
-      color: #647087;
-      font-size: 0.84rem;
-      text-align: center;
+      background: #101614;
+      color: #c4cfca;
     }
 
-    .site-footer p {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 18px;
-      margin: 0;
+    .footer-inner {
+      display: grid;
+      width: min(1320px, calc(100% - 48px));
+      min-height: 90px;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      margin: 0 auto;
+      gap: 16px;
+      border-top: 1px solid rgb(232 241 233 / 15%);
+      font-size: 0.875rem;
     }
 
-    .site-footer a {
-      color: #23439f;
-      font-weight: 650;
-      text-decoration-color: transparent;
-      text-underline-offset: 3px;
-      transition: text-decoration-color 140ms ease;
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 11px;
+      color: #eff1e9;
+      text-decoration: none;
     }
 
-    .site-footer a:hover,
-    .site-footer a:focus-visible {
-      text-decoration-color: currentColor;
+    .footer-brand:hover,
+    .footer-brand:focus-visible {
+      color: #b7dfc0;
+    }
+
+    .brand-initials {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgb(232 241 233 / 25%);
+      border-radius: 50%;
+      color: #b7dfc0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .footer-message {
+      justify-self: center;
+    }
+
+    .footer-copyright {
+      justify-self: end;
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner {
+        width: calc(100% - 32px);
+        min-height: 100px;
+        grid-template-columns: 1fr auto;
+        padding-block: 14px;
+        gap: 12px;
+      }
+
+      .footer-message {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+      }
+
+      .footer-copyright {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 0.75rem;
+      }
+
+      .brand-initials {
+        width: 32px;
+        height: 32px;
+      }
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
