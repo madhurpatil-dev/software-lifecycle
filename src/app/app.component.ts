@@ -8,9 +8,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </div>
     <footer class="site-footer">
       <p>
-        <span>Madhur Dhondu Patil</span>
-        <a href="https://www.linkedin.com/in/madhurpatilofficial/" target="_blank" rel="noopener noreferrer">
-          LinkedIn Profile
+        <span>© 2026</span>
+        <a href="https://www.linkedin.com/in/madhurpatilofficial/" target="_blank" rel="noopener noreferrer" aria-label="Madhur Dhondu Patil on LinkedIn">
+          Madhur Dhondu Patil
         </a>
       </p>
     </footer>
