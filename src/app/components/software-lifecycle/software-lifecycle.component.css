@@ -20,6 +20,11 @@
   text-align: center;
 }
 
+.brand-mark {
+  display: block;
+  margin: 0 auto 12px;
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
