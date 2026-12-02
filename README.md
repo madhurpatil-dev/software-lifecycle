@@ -2,6 +2,10 @@
 
 An independent Angular application for browsing software release cycles, LTS status, support timelines, and end-of-life dates. Data requests are handled by a cached Netlify function.
 
+## Lifecycle planning
+
+The explorer includes product watchlists, stack lifecycle risk summaries, a curated Angular/Node.js/TypeScript compatibility reference, support and EOL calendar exports, release comparisons, and shareable catalog filters. Watchlists, recent changes, and catalog summaries are stored locally in the browser; alerts are checked only when the app is open and fresh product data is loaded.
+
 ## Local development
 
 Requires Node.js 26.13.0 or newer.
