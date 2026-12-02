@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.angular/
+.netlify/
+coverage/
+npm-debug.log*
