@@ -4,7 +4,7 @@ An independent Angular application for browsing software release cycles, LTS sta
 
 ## Lifecycle planning
 
-The explorer includes product watchlists, stack lifecycle risk summaries, a curated Angular/Node.js/TypeScript compatibility reference, support and EOL calendar exports, release comparisons, and shareable catalog filters. Watchlists, recent changes, and catalog summaries are stored locally in the browser; alerts are checked only when the app is open and fresh product data is loaded.
+The explorer includes product watchlists, stack lifecycle risk summaries, a curated Angular/Node.js/TypeScript compatibility reference, support and EOL calendar exports, release comparisons, and version-specific release-note links when the source provides them. Watchlists, recent changes, and catalog summaries are stored locally in the browser; alerts are checked only when the app is open and fresh product data is loaded.
 
 ## Local development
 

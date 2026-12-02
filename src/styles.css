@@ -146,6 +146,11 @@ select:focus-visible {
   border-radius: 0.2rem;
 }
 
+.lifecycle-page .legend-release,
+.lifecycle-page .timeline-marker-release {
+  background: #d97706;
+}
+
 .lifecycle-page .legend-active,
 .lifecycle-page .timeline-active {
   background: #2563eb;
@@ -201,16 +206,22 @@ select:focus-visible {
   top: 0;
   height: 100%;
   min-width: 2px;
+  border-radius: inherit;
 }
 
-.lifecycle-page .timeline-release-marker {
+.lifecycle-page .timeline-marker {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: -0.2rem;
-  width: 2px;
+  width: 3px;
   height: 1.15rem;
-  background: var(--ink, #172033);
+  border-radius: 2px;
+  transform: translateX(-50%);
 }
+
+.lifecycle-page .timeline-marker-active { background: #2563eb; }
+.lifecycle-page .timeline-marker-security { background: #0f9f8f; }
+.lifecycle-page .timeline-marker-extended { background: #9b6bd3; }
 
 .lifecycle-page .timeline-release-date {
   color: var(--muted, #667085);
