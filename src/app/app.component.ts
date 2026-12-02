@@ -34,11 +34,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
     .site-footer {
       flex-shrink: 0;
-      padding: 18px 20px;
-      border-top: 1px solid #dce5e9;
-      background: #fff;
-      color: #60717b;
-      font-size: 0.9rem;
+      padding: 20px 24px;
+      border-top: 1px solid #dce3ee;
+      background: rgb(255 255 255 / 82%);
+      color: #647087;
+      font-size: 0.84rem;
       text-align: center;
     }
 
@@ -51,8 +51,16 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
 
     .site-footer a {
-      color: #075e68;
+      color: #23439f;
       font-weight: 650;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 140ms ease;
+    }
+
+    .site-footer a:hover,
+    .site-footer a:focus-visible {
+      text-decoration-color: currentColor;
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
