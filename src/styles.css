@@ -308,6 +308,219 @@ select:focus-visible {
   }
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgb(37 52 83 / 55%), transparent 48rem),
+    #101722;
+  color: #e4e9f2;
+}
+
+html[data-theme='dark'] .lifecycle-page {
+  --accent: #829aff;
+  --accent-dark: #a7b6ff;
+  --brand: #829aff;
+  --brand-soft: #263757;
+  --brand-strong: #a7b6ff;
+  --border: #344154;
+  --ink: #e4e9f2;
+  --line: #344154;
+  --muted: #a3afc1;
+  --surface: #182230;
+  color: #e4e9f2;
+}
+
+html[data-theme='dark'] .theme-toggle {
+  border: 1px solid #46536a;
+  background: #1b2635;
+  color: #e4e9f2;
+}
+
+.theme-toggle {
+  display: block;
+  margin: 0 0 1rem auto;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #d5dce8;
+  border-radius: 999px;
+  background: #fff;
+  color: #34415a;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: #9aafe9;
+}
+
+html[data-theme='dark'] .theme-toggle:hover {
+  border-color: #829aff;
+  background: #253247;
+}
+
+html[data-theme='dark'] .lifecycle-page h1,
+html[data-theme='dark'] .lifecycle-page .catalog-heading h2,
+html[data-theme='dark'] .lifecycle-page .section-heading h2,
+html[data-theme='dark'] .lifecycle-page .product-group h3,
+html[data-theme='dark'] .lifecycle-page .product-group h3 span,
+html[data-theme='dark'] .lifecycle-page .product-card-top strong,
+html[data-theme='dark'] .lifecycle-page .summary-value,
+html[data-theme='dark'] .lifecycle-page .release-table tbody th,
+html[data-theme='dark'] .lifecycle-page .error-state h3,
+html[data-theme='dark'] .lifecycle-page .empty-state h3 {
+  color: #e4e9f2;
+}
+
+html[data-theme='dark'] .lifecycle-page .catalog,
+html[data-theme='dark'] .lifecycle-page .product-detail,
+html[data-theme='dark'] .lifecycle-page .recent-changes,
+html[data-theme='dark'] .lifecycle-page .timeline-section,
+html[data-theme='dark'] .lifecycle-page .comparison-section,
+html[data-theme='dark'] .lifecycle-page .watchlist-panel,
+html[data-theme='dark'] .lifecycle-page .stack-dashboard,
+html[data-theme='dark'] .lifecycle-page .provenance-panel,
+html[data-theme='dark'] .lifecycle-page .upgrade-plan,
+html[data-theme='dark'] .lifecycle-page .compatibility-panel {
+  border-color: #344154;
+  background: #182230;
+  box-shadow: 0 18px 55px rgb(0 0 0 / 18%), 0 2px 6px rgb(0 0 0 / 12%);
+}
+
+html[data-theme='dark'] .lifecycle-page .catalog-filters,
+html[data-theme='dark'] .lifecycle-page .summary-card,
+html[data-theme='dark'] .lifecycle-page .timeline-track,
+html[data-theme='dark'] .lifecycle-page .release-table thead th,
+html[data-theme='dark'] .lifecycle-page .comparison-table thead th,
+html[data-theme='dark'] .lifecycle-page .upgrade-target {
+  border-color: #344154;
+  background: #202c3c;
+}
+
+html[data-theme='dark'] .lifecycle-page .search-control,
+html[data-theme='dark'] .lifecycle-page .select-control,
+html[data-theme='dark'] .lifecycle-page .release-table thead th,
+html[data-theme='dark'] .lifecycle-page .release-table tbody th,
+html[data-theme='dark'] .lifecycle-page .release-table tbody td,
+html[data-theme='dark'] .lifecycle-page .comparison-table th,
+html[data-theme='dark'] .lifecycle-page .comparison-table td,
+html[data-theme='dark'] .lifecycle-page .stack-risk-table th,
+html[data-theme='dark'] .lifecycle-page .stack-risk-table td,
+html[data-theme='dark'] .lifecycle-page .watchlist-items li > span,
+html[data-theme='dark'] .lifecycle-page .adapter-version {
+  color: #d5deeb;
+}
+
+html[data-theme='dark'] .lifecycle-page .search-control input,
+html[data-theme='dark'] .lifecycle-page .select-control select,
+html[data-theme='dark'] .lifecycle-page .share-link-field input,
+html[data-theme='dark'] .lifecycle-page .product-card,
+html[data-theme='dark'] .lifecycle-page .button-secondary,
+html[data-theme='dark'] .lifecycle-page .watch-toggle {
+  border-color: #3a485d;
+  background: #202c3c;
+  color: #e4e9f2;
+}
+
+html[data-theme='dark'] .lifecycle-page .search-control input::placeholder,
+html[data-theme='dark'] .lifecycle-page .product-slug,
+html[data-theme='dark'] .lifecycle-page .card-meta,
+html[data-theme='dark'] .lifecycle-page .summary-detail,
+html[data-theme='dark'] .lifecycle-page .row-subtitle,
+html[data-theme='dark'] .lifecycle-page .unknown-value,
+html[data-theme='dark'] .lifecycle-page .timeline-release-date {
+  color: #a3afc1;
+}
+
+html[data-theme='dark'] .lifecycle-page .tag,
+html[data-theme='dark'] .lifecycle-page .product-group h3 span,
+html[data-theme='dark'] .lifecycle-page .status-badge.status-unknown {
+  border-color: #3a485d;
+  background: #293648;
+  color: #d5deeb;
+}
+
+html[data-theme='dark'] .lifecycle-page .result-count,
+html[data-theme='dark'] .lifecycle-page .product-badge,
+html[data-theme='dark'] .lifecycle-page .lts-badge,
+html[data-theme='dark'] .lifecycle-page .status-badge {
+  border-color: #3b4e78;
+  background: #263757;
+  color: #c3d0ff;
+}
+
+html[data-theme='dark'] .lifecycle-page .product-badge.adapter-badge {
+  border-color: #51416f;
+  background: #332847;
+  color: #dac8ff;
+}
+
+html[data-theme='dark'] .lifecycle-page .adapter-card,
+html[data-theme='dark'] .lifecycle-page .summary-lts {
+  border-color: #315646;
+  background: #1d332b;
+}
+
+html[data-theme='dark'] .lifecycle-page .button-secondary:hover:not(:disabled),
+html[data-theme='dark'] .lifecycle-page .product-card:hover,
+html[data-theme='dark'] .lifecycle-page .product-card:focus-visible {
+  border-color: #7189df;
+  background: #26354a;
+}
+
+html[data-theme='dark'] .lifecycle-page .notice-warning {
+  border-color: #69582d;
+  background: #392f1c;
+  color: #f3d895;
+}
+
+html[data-theme='dark'] .lifecycle-page .notice-info {
+  border-color: #385576;
+  background: #1d3043;
+  color: #b7d7f6;
+}
+
+html[data-theme='dark'] .lifecycle-page .error-state {
+  border-color: #68413f;
+  background: #352322;
+}
+
+html[data-theme='dark'] .lifecycle-page .loader {
+  border-color: #3a485d;
+  border-top-color: var(--accent);
+}
+
+html[data-theme='dark'] .lifecycle-page .release-table th,
+html[data-theme='dark'] .lifecycle-page .release-table td {
+  border-bottom-color: #344154;
+}
+
+html[data-theme='dark'] .lifecycle-page .release-table tbody tr.row-eol {
+  background: #352725;
+}
+
+html[data-theme='dark'] .lifecycle-page .release-table tbody tr.row-soon {
+  background: #352f20;
+}
+
+html[data-theme='dark'] .lifecycle-page .status-badge.status-past {
+  background: #4a2d2b;
+  color: #ffb8ad;
+}
+
+html[data-theme='dark'] .lifecycle-page .status-badge.status-soon {
+  background: #4a3b20;
+  color: #f5d17d;
+}
+
+html[data-theme='dark'] .lifecycle-page .watch-toggle.is-watching {
+  border-color: #7189df;
+  background: #263757;
+}
+
 .lifecycle-page .catalog-filters {
   grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(150px, 0.45fr));
 }

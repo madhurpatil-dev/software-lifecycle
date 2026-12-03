@@ -1,4 +1,12 @@
 <main class="lifecycle-page" aria-labelledby="lifecycle-title">
+  <button
+    type="button"
+    class="theme-toggle"
+    [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+    [attr.aria-pressed]="isDarkMode"
+    (click)="toggleTheme()">
+    {{ isDarkMode ? 'Light mode' : 'Dark mode' }}
+  </button>
   @if (!isDetailPage) {
     <header class="page-header">
       <img class="brand-mark" src="public/favicon.svg" alt="" aria-hidden="true" width="44" height="44">

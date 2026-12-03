@@ -60,6 +60,8 @@ describe('SoftwareLifecycleComponent', () => {
   let fixture: ComponentFixture<SoftwareLifecycleComponent>;
 
   beforeEach(async () => {
+    localStorage.removeItem('software-lifecycle-theme');
+    document.documentElement.removeAttribute('data-theme');
     const products = [
       product('oracle-jdk', 'lang', ['java-distribution', 'lang'], ['oracle-java']),
       product('postgresql', 'database', ['database', 'sql']),
@@ -120,6 +122,22 @@ describe('SoftwareLifecycleComponent', () => {
     component.selectedCategory = 'all';
     component.selectedTag = 'sql';
     expect(component.filteredProducts.map((item) => item.name)).toEqual(['postgresql']);
+  });
+
+  it('toggles dark mode and persists the theme preference', () => {
+    const component = fixture.componentInstance;
+
+    component.toggleTheme();
+
+    expect(component.isDarkMode).toBe(true);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('software-lifecycle-theme')).toBe('dark');
+
+    component.toggleTheme();
+
+    expect(component.isDarkMode).toBe(false);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('software-lifecycle-theme')).toBe('light');
   });
 
   it('paginates large product lists instead of rendering the whole catalog at once', () => {

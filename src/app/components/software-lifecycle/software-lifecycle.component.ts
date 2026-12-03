@@ -95,6 +95,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 const PAGE_SIZE = 60;
 const DEFAULT_EOL_WINDOW_DAYS = 180;
 const MAX_COMPARED_RELEASES = 3;
+const THEME_STORAGE_KEY = 'software-lifecycle-theme';
 
 @Component({
   selector: 'app-software-lifecycle',
@@ -153,6 +154,7 @@ export class SoftwareLifecycleComponent {
   isCatalogStale = false;
   isDetailStale = false;
   detailIsAdapter = false;
+  isDarkMode = false;
   private requestId = 0;
   private stackRiskRequestId = 0;
 
@@ -164,6 +166,8 @@ export class SoftwareLifecycleComponent {
     @Inject(DOCUMENT) private readonly document: Document,
     private readonly destroyRef: DestroyRef,
   ) {
+    this.isDarkMode = this.getInitialTheme();
+    this.applyTheme();
     this.refreshLocalState();
     this.route.paramMap
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -192,6 +196,36 @@ export class SoftwareLifecycleComponent {
 
   get isDetailPage(): boolean {
     return this.product !== null || this.isDetailLoading || Boolean(this.detailError);
+  }
+
+  toggleTheme(): void {
+    this.isDarkMode = !this.isDarkMode;
+    this.applyTheme();
+
+    try {
+      this.document.defaultView?.localStorage.setItem(
+        THEME_STORAGE_KEY,
+        this.isDarkMode ? 'dark' : 'light',
+      );
+    } catch {
+      // Theme selection still applies for this page when browser storage is unavailable.
+    }
+  }
+
+  private getInitialTheme(): boolean {
+    try {
+      const savedTheme = this.document.defaultView?.localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'dark') return true;
+      if (savedTheme === 'light') return false;
+    } catch {
+      // Fall back to the system preference when browser storage is unavailable.
+    }
+
+    return this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  }
+
+  private applyTheme(): void {
+    this.document.documentElement.setAttribute('data-theme', this.isDarkMode ? 'dark' : 'light');
   }
 
   get categories(): string[] {
