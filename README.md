@@ -8,7 +8,7 @@ The explorer includes product watchlists, stack lifecycle risk summaries, a cura
 
 ## Local development
 
-Requires Node.js 26.13.0 or newer.
+Requires Node.js 26.14.0 or newer.
 
 ```sh
 npm install
