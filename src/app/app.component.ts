@@ -19,7 +19,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
           <span>Madhur Patil</span>
         </a>
         <span class="footer-message">Designed &amp; built with care.</span>
-        <span class="footer-copyright">© 2026 Madhur Patil</span>
+        <span class="footer-copyright">© 2027 Madhur Patil</span>
       </div>
     </footer>
   `,
