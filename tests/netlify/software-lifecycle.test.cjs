@@ -94,6 +94,37 @@ test('serves a cached response as stale when the upstream becomes unavailable', 
   assert.deepEqual(fallbackBody.data, freshBody.data);
 });
 
+test('refreshes expired lifecycle data instead of serving an older patch', async (context) => {
+  const originalFetch = global.fetch;
+  const originalNow = Date.now;
+  let now = originalNow();
+  let latest = '26.14.0';
+  context.after(() => {
+    global.fetch = originalFetch;
+    Date.now = originalNow;
+  });
+  Date.now = () => now;
+  global.fetch = async () => response({
+    result: {
+      name: '26',
+      latest: { name: latest },
+    },
+  });
+
+  const request = {
+    httpMethod: 'GET',
+    queryStringParameters: { action: 'latest', product: 'nodejs-cache-refresh' },
+  };
+  const previous = await handler(request);
+  now += 16 * 60 * 1000;
+  latest = '26.15.0';
+  const refreshed = await handler(request);
+
+  assert.equal(JSON.parse(previous.body).data.result.latest.name, '26.14.0');
+  assert.equal(JSON.parse(refreshed.body).data.result.latest.name, '26.15.0');
+  assert.equal(JSON.parse(refreshed.body).stale, false);
+});
+
 test('keeps official adapter lifecycle facts unknown rather than inventing support dates', async (context) => {
   const originalFetch = global.fetch;
   context.after(() => {

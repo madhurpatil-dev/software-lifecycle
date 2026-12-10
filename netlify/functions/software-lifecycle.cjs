@@ -1,6 +1,6 @@
 const API_BASE_URL = 'https://endoflife.date/api/v1';
 const GITHUB_RELEASES_URL = 'https://api.github.com/repos/ziglang/zig/releases?per_page=100';
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 15 * 60 * 1000;
 const STALE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const cache = new Map();
 
@@ -30,8 +30,8 @@ function jsonResponse(statusCode, body, headers = {}) {
 
 function cacheHeaders() {
   return {
-    'Cache-Control': 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400',
-    'Netlify-CDN-Cache-Control': 'public, s-maxage=21600, stale-while-revalidate=86400',
+    'Cache-Control': 'public, max-age=0, s-maxage=900',
+    'Netlify-CDN-Cache-Control': 'public, s-maxage=900',
   };
 }
 
