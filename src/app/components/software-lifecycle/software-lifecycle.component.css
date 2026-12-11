@@ -11,7 +11,7 @@
   --muted: var(--color-neutral-500, #667085);
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
-  padding: clamp(36px, 6vw, 68px) 0 80px;
+  padding: clamp(20px, 3.5vw, 36px) 0 80px;
 }
 
 .page-header {
@@ -472,9 +472,28 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 8px 14px;
   padding: 16px 0 26px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.checked-line > span {
+  white-space: nowrap;
+}
+
+.checked-line a {
+  color: var(--brand-strong, #3544b8);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.checked-line a:hover,
+.checked-line a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .summary-section,
@@ -660,7 +679,7 @@ h1 {
 @media (max-width: 760px) {
   .lifecycle-page {
     width: min(calc(100% - 32px), 1240px);
-    padding-top: 34px;
+    padding-top: 20px;
   }
 
   .catalog-filters {
@@ -684,7 +703,7 @@ h1 {
 @media (max-width: 520px) {
   .lifecycle-page {
     width: calc(100% - 24px);
-    padding-top: 26px;
+    padding-top: 16px;
     padding-bottom: 48px;
   }
 
