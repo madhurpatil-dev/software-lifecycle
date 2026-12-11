@@ -360,8 +360,8 @@ html[data-theme='dark'] .theme-toggle {
 
 .theme-toggle {
   display: block;
-  margin: 0 0 1rem auto;
-  padding: 0.55rem 0.85rem;
+  margin: 0 0 0.5rem auto;
+  padding: 0.45rem 0.8rem;
   border: 1px solid #d5dce8;
   border-radius: 999px;
   background: #fff;
