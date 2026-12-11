@@ -17,7 +17,7 @@ const lastChecked = '2026-03-19T10:00:00.000Z';
 function result<T>(value: T): LifecycleResult<T> {
   return {
     value,
-    sourceLabel: 'endoflife.date API v1',
+    sourceLabel: 'Software lifecycle data',
     sourceUrl,
     lastChecked,
     stale: false,
