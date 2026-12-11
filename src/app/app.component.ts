@@ -42,8 +42,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
     .site-footer {
       flex-shrink: 0;
-      background: #101614;
-      color: #c4cfca;
+      background: var(--surface, #101614);
+      color: var(--muted, #c4cfca);
+      border-top: 1px solid var(--border, rgb(232 241 233 / 15%));
     }
 
     .footer-inner {
@@ -54,7 +55,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       align-items: center;
       margin: 0 auto;
       gap: 16px;
-      border-top: 1px solid rgb(232 241 233 / 15%);
       font-size: 0.875rem;
     }
 
@@ -63,13 +63,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       align-items: center;
       justify-self: start;
       gap: 11px;
-      color: #eff1e9;
+      color: var(--ink, #eff1e9);
       text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .footer-brand:hover,
     .footer-brand:focus-visible {
-      color: #b7dfc0;
+      color: var(--brand, #b7dfc0);
     }
 
     .brand-initials {
@@ -77,12 +79,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       width: 36px;
       height: 36px;
       place-items: center;
-      border: 1px solid rgb(232 241 233 / 25%);
+      border: 1px solid var(--border, rgb(232 241 233 / 25%));
       border-radius: 50%;
-      color: #b7dfc0;
-      font-size: 0.7rem;
+      color: var(--brand, #b7dfc0);
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: -0.04em;
+      background: var(--brand-soft, transparent);
     }
 
     .footer-message {
