@@ -34,7 +34,7 @@ test('proxies product lifecycle data through the v1 endpoint with source metadat
 
   assert.equal(result.statusCode, 200);
   assert.equal(requestedUrl, 'https://endoflife.date/api/v1/products/nodejs');
-  assert.equal(body.sourceLabel, 'endoflife.date API v1');
+  assert.equal(body.sourceLabel, 'Software lifecycle data');
   assert.equal(body.data.result.releases[0].isLts, true);
   assert.equal(typeof body.lastChecked, 'string');
 });

@@ -79,7 +79,7 @@ describe('SoftwareLifecycleService', () => {
           aliases: ['OpenJDK'],
         }],
       },
-      sourceLabel: 'endoflife.date API v1',
+      sourceLabel: 'Software lifecycle data',
       sourceUrl,
       lastChecked,
       stale: false,
@@ -93,7 +93,7 @@ describe('SoftwareLifecycleService', () => {
       tags: ['language'],
       aliases: ['OpenJDK'],
     }]);
-    expect(result.sourceLabel).toBe('endoflife.date API v1');
+    expect(result.sourceLabel).toBe('Software lifecycle data');
     expect(result.stale).toBe(false);
   });
 
@@ -101,7 +101,7 @@ describe('SoftwareLifecycleService', () => {
     const freshPromise = firstValueFrom(service.getProducts());
     httpTestingController.expectOne((request) => request.params.get('action') === 'products').flush({
       data: { result: [{ name: 'java', category: 'lang' }] },
-      sourceLabel: 'endoflife.date API v1',
+      sourceLabel: 'Software lifecycle data',
       sourceUrl,
       lastChecked,
       stale: false,
@@ -124,7 +124,7 @@ describe('SoftwareLifecycleService', () => {
     const resultPromise = firstValueFrom(service.getProducts()).catch((error: unknown) => error);
     httpTestingController.expectOne((request) => request.params.get('action') === 'products').flush({
       data: { result: [{ label: 'Missing required product name' }] },
-      sourceLabel: 'endoflife.date API v1',
+      sourceLabel: 'Software lifecycle data',
       sourceUrl,
       lastChecked,
       stale: false,
@@ -174,7 +174,7 @@ describe('SoftwareLifecycleService', () => {
           ],
         },
       },
-      sourceLabel: 'endoflife.date API v1',
+      sourceLabel: 'Software lifecycle data',
       sourceUrl: 'https://endoflife.date/oracle-jdk',
       lastChecked,
       stale: false,

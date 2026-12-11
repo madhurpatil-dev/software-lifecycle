@@ -426,9 +426,6 @@
 
         <div class="checked-line">
           <span>Last checked {{ formatDate(lastChecked) }}</span>
-          @if (detailSourceUrl) {
-            <a [href]="detailSourceUrl" target="_blank" rel="noopener noreferrer">{{ detailSourceLabel || 'Data source' }} ↗</a>
-          }
         </div>
 
         <section class="provenance-panel" aria-labelledby="provenance-heading">
@@ -446,9 +443,6 @@
             [attr.aria-label]="'Reported lifecycle field coverage: ' + dataCoverage.percentage + ' percent'"></progress>
           <p>{{ dataCoverage.known }} of {{ dataCoverage.total }} lifecycle fields are reported across the listed cycles.</p>
           <div class="source-links">
-            @if (detailSourceUrl) {
-              <a [href]="detailSourceUrl" target="_blank" rel="noopener noreferrer">{{ detailSourceLabel || 'Data source' }} ↗</a>
-            }
             @if (product.links.html) {
               <a [href]="product.links.html" target="_blank" rel="noopener noreferrer">Product page ↗</a>
             }

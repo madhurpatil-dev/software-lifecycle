@@ -1,4 +1,6 @@
 const API_BASE_URL = 'https://endoflife.date/api/v1';
+const SOURCE_LABEL = 'Software lifecycle data';
+const SOURCE_URL = 'https://endoflife.date';
 const GITHUB_RELEASES_URL = 'https://api.github.com/repos/ziglang/zig/releases?per_page=100';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const STALE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -238,8 +240,8 @@ exports.handler = async (event) => {
     const result = await fetchCached(
       'endoflife:products',
       `${API_BASE_URL}/products`,
-      'endoflife.date API v1',
-      'https://endoflife.date/products',
+      SOURCE_LABEL,
+      SOURCE_URL,
       { Accept: 'application/json' },
     );
     return jsonResponse(result.statusCode, result.body, result.headers);
@@ -293,7 +295,7 @@ exports.handler = async (event) => {
   const result = await fetchCached(
     `endoflife:${action}:${product}`,
     `${API_BASE_URL}${actionPath}`,
-    'endoflife.date API v1',
+    SOURCE_LABEL,
     sourceUrl,
     { Accept: 'application/json' },
   );
